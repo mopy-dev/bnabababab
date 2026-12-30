@@ -1,1 +1,416 @@
-!Zoek de lamp, want wie zoekt, die vind!
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE FORGOTTEN FILES</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap');
+
+:root {
+  --red: #a32121;
+  --darkred: #4b0808;
+  --paper: #d0c3a2;
+  --background: #090909;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #261010 0%, #100909 45%, #050505 100%);
+  color: var(--paper);
+  font-family: 'Special Elite', monospace;
+  padding: 25px 15px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  z-index: 5;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  border: 1px solid #612323;
+  padding: 35px 15px;
+  background: rgba(0,0,0,.65);
+  box-shadow: 0 0 35px #5a080822;
+}
+
+.stamp {
+  display: inline-block;
+  color: #d13a32;
+  border: 3px solid #a32121;
+  padding: 7px 15px;
+  transform: rotate(-7deg);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Creepster', cursive;
+  font-size: clamp(42px, 9vw, 75px);
+  color: #b52a25;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #8d0000;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #8c8170;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.warning {
+  background: #210909;
+  border-left: 4px solid #a32121;
+  padding: 15px;
+  margin: 25px 0;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.progress {
+  display: flex;
+  gap: 7px;
+  margin: 20px 0;
+}
+
+.progress span {
+  flex: 1;
+  height: 5px;
+  background: #302020;
+  transition: .3s;
+}
+
+.progress span.done {
+  background: #a32121;
+  box-shadow: 0 0 8px #a32121;
+}
+
+.card {
+  background:
+    linear-gradient(135deg, #1d1914, #100e0c);
+  border: 1px solid #594735;
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px #000;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card h2 {
+  color: #c5a77c;
+  font-size: 23px;
+  margin-top: 0;
+}
+
+.card p {
+  line-height: 1.9;
+  white-space: pre-line;
+  font-size: 14px;
+}
+
+.number {
+  color: #9e2924;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 15px 0;
+  background: #090807;
+  color: #e2d2b2;
+  border: 1px solid #65513a;
+  font-family: inherit;
+  font-size: 17px;
+  text-align: center;
+  outline: none;
+}
+
+input:focus {
+  border-color: #b52a25;
+  box-shadow: 0 0 12px #a3212144;
+}
+
+button {
+  width: 100%;
+  background: #581111;
+  color: #e7d5b8;
+  border: 1px solid #a32a25;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #8b1717;
+  box-shadow: 0 0 20px #9e202055;
+}
+
+.message {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  min-height: 20px;
+}
+
+.success { color: #91a56c; }
+.error { color: #d04a40; }
+
+.locked {
+  opacity: .35;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+.footer {
+  text-align: center;
+  font-size: 10px;
+  color: #66594a;
+  letter-spacing: 2px;
+  margin: 35px 0;
+}
+
+.hidden { display: none; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div class="stamp">CLASSIFIED</div>
+    <h1>THE FORGOTTEN FILES</h1>
+    <div class="subtitle">SOME SECRETS SHOULD STAY BURIED</div>
+  </header>
+
+  <div class="warning">
+    ⚠ WAARSCHUWING ⚠<br>
+    Je hebt toegang gekregen tot een geheim dossier.
+    Wat je hier zult ontdekken, had nooit gevonden mogen worden.
+    Ga verder op eigen risico...
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <main id="tasks"></main>
+
+  <div class="footer">
+    DEPARTMENT OF UNKNOWN AFFAIRS<br>
+    ARCHIVE 0047 — ACCESS RESTRICTED
+  </div>
+
+</div>
+
+<script>
+
+// ==========================================
+// AANPASSEN VAN DE ESCAPE ROOM
+// ==========================================
+//
+// Voeg hieronder opdrachten toe.
+// title = titel van opdracht
+// text  = tekst van opdracht
+// code  = juiste antwoord/code
+//
+// De volgende opdracht wordt automatisch zichtbaar
+// wanneer de juiste code wordt ingevoerd.
+//
+// ==========================================
+
+const opdrachten = [
+
+  {
+    title: "Het begin",
+    text: `Beste onderzoeker,
+
+Je bent niet toevallig hier terechtgekomen.
+
+Jaren geleden verdween iemand in dit gebouw.
+Zijn laatste woorden werden gevonden op een oud stuk papier:
+
+"Het jaar waarin alles begon,
+is ook het jaar waarin alles eindigt."
+
+Zoek de aanwijzingen en ontdek de code.`,
+    code: "1947"
+  },
+
+  {
+    title: "Het verlaten archief",
+    text: `Je hebt het eerste dossier ontgrendeld.
+
+Maar wees voorzichtig...
+Niet alles wat je leest is waar.
+
+In het archief ligt een nieuw mysterie.
+De volgende code is verborgen in de aanwijzingen die jullie hebben gevonden.
+
+Blijf zoeken. De tijd dringt.`,
+    code: "2580"
+  },
+
+  {
+    title: "De laatste waarschuwing",
+    text: `Dit is de laatste beveiliging.
+
+Je bent verder geraakt dan de meeste mensen.
+Maar de waarheid is dichterbij dan je denkt.
+
+Vind de laatste code en ontdek wat er werkelijk gebeurd is...`,
+    code: "6666"
+  },
+
+  {
+    title: "Het einde",
+    text: `DOSSIER GEOPEND.
+
+Jullie hebben het geheim ontdekt.
+
+Maar onthoud één ding...
+
+Sommige deuren kunnen beter gesloten blijven.
+
+HET SPEL IS AFGELOPEN.`,
+    code: null
+  }
+
+];
+
+// ==========================================
+// HIERONDER NIETS AANPASSEN
+// ==========================================
+
+let currentTask = 0;
+
+const tasksContainer = document.getElementById("tasks");
+const progressContainer = document.getElementById("progress");
+
+function render() {
+
+  tasksContainer.innerHTML = "";
+  progressContainer.innerHTML = "";
+
+  opdrachten.forEach((opdracht, index) => {
+    const bar = document.createElement("span");
+
+    if (index <= currentTask) {
+      bar.classList.add("done");
+    }
+
+    progressContainer.appendChild(bar);
+  });
+
+  opdrachten.forEach((opdracht, index) => {
+
+    const card = document.createElement("section");
+    card.className = "card";
+
+    if (index > currentTask) {
+      card.classList.add("hidden");
+    }
+
+    const number = document.createElement("div");
+    number.className = "number";
+    number.textContent = "DOSSIER 00" + (index + 1);
+
+    const title = document.createElement("h2");
+    title.textContent = opdracht.title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = opdracht.text;
+
+    card.append(number, title, paragraph);
+
+    if (index === currentTask && opdracht.code !== null) {
+
+      const input = document.createElement("input");
+      input.placeholder = "VOER DE GEHEIME CODE IN...";
+      input.autocomplete = "off";
+
+      const button = document.createElement("button");
+      button.textContent = "ONTGRENDEL DOSSIER";
+
+      const message = document.createElement("div");
+      message.className = "message";
+
+      function checkCode() {
+
+        if (input.value.trim().toLowerCase() ===
+            opdracht.code.toLowerCase()) {
+
+          message.textContent = "✓ TOEGANG VERLEEND...";
+          message.className = "message success";
+
+          button.disabled = true;
+
+          setTimeout(() => {
+            currentTask++;
+            render();
+            window.scrollTo({top: 0, behavior: "smooth"});
+          }, 1200);
+
+        } else {
+
+          message.textContent =
+            "✕ VERKEERDE CODE. PROBEER OPNIEUW...";
+
+          message.className = "message error";
+
+          input.value = "";
+          input.focus();
+        }
+      }
+
+      button.addEventListener("click", checkCode);
+
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") checkCode();
+      });
+
+      card.append(input, button, message);
+    }
+
+    tasksContainer.appendChild(card);
+
+  });
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
