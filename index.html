@@ -7,13 +7,15 @@
 <title>THE FORGOTTEN FILES</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap');
+  
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Cinzel:wght@500;700;900&display=swap');
 
 :root {
-  --red: #a32121;
-  --darkred: #4b0808;
-  --paper: #d0c3a2;
-  --background: #090909;
+  --red: #7d1717;
+  --darkred: #350909;
+  --paper: #d3c09a;
+  --gold: #a68a58;
+  --background: #0c0b09;
 }
 
 * {
@@ -23,184 +25,287 @@
 body {
   margin: 0;
   min-height: 100vh;
+  padding: 25px 15px;
+
   background:
-    radial-gradient(ellipse at center, #261010 0%, #100909 45%, #050505 100%);
+    radial-gradient(ellipse at center, #292018 0%, #100e0b 60%, #050505 100%);
+
   color: var(--paper);
   font-family: 'Special Elite', monospace;
-  padding: 25px 15px;
 }
+
+/* Oude papierstructuur */
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .12;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: .13;
   z-index: 5;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .container {
-  max-width: 760px;
+  max-width: 780px;
   margin: auto;
   position: relative;
 }
 
+/* Titel */
+
 .header {
   text-align: center;
-  border: 1px solid #612323;
-  padding: 35px 15px;
-  background: rgba(0,0,0,.65);
-  box-shadow: 0 0 35px #5a080822;
+  padding: 45px 20px;
+  background: linear-gradient(145deg, #211b14, #100e0b);
+  border: 1px solid #806c48;
+  outline: 1px solid #352719;
+  outline-offset: 6px;
+  box-shadow: 0 15px 40px #000;
+  margin-bottom: 30px;
 }
 
 .stamp {
   display: inline-block;
-  color: #d13a32;
-  border: 3px solid #a32121;
-  padding: 7px 15px;
+  color: #b52a25;
+  border: 3px double #a32121;
+  padding: 8px 18px;
   transform: rotate(-7deg);
   font-size: 13px;
+  letter-spacing: 3px;
   margin-bottom: 20px;
 }
 
 h1 {
-  font-family: 'Creepster', cursive;
-  font-size: clamp(42px, 9vw, 75px);
-  color: #b52a25;
-  letter-spacing: 3px;
-  text-shadow: 0 0 15px #8d0000;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(35px, 8vw, 65px);
+  font-weight: 900;
+  color: #c4a878;
+  letter-spacing: 4px;
+  text-shadow: 3px 4px 5px #000;
   margin: 10px 0;
 }
 
 .subtitle {
-  color: #8c8170;
-  font-size: 12px;
-  letter-spacing: 3px;
+  color: #8d7958;
+  font-size: 11px;
+  letter-spacing: 4px;
+  line-height: 2;
 }
 
+/* Waarschuwing */
+
 .warning {
-  background: #210909;
-  border-left: 4px solid #a32121;
-  padding: 15px;
+  background: #21150f;
+  border: 1px solid #6b2920;
+  border-left: 5px solid #8e2921;
+  padding: 20px;
   margin: 25px 0;
-  line-height: 1.7;
+  line-height: 1.8;
   font-size: 13px;
+  color: #c6b18b;
+  box-shadow: 0 5px 15px #0008;
 }
+
+/* Voortgang */
 
 .progress {
   display: flex;
-  gap: 7px;
-  margin: 20px 0;
+  gap: 8px;
+  margin: 25px 0;
 }
 
 .progress span {
   flex: 1;
   height: 5px;
-  background: #302020;
-  transition: .3s;
+  background: #30261b;
+  border: 1px solid #51402b;
+  transition: .4s;
 }
 
 .progress span.done {
-  background: #a32121;
-  box-shadow: 0 0 8px #a32121;
+  background: #8d2520;
+  border-color: #b43a2e;
+  box-shadow: 0 0 12px #9d2929;
 }
 
+/* Opdrachten als oude dossiers */
+
 .card {
+  position: relative;
   background:
-    linear-gradient(135deg, #1d1914, #100e0c);
-  border: 1px solid #594735;
-  padding: 30px;
-  margin-bottom: 20px;
-  box-shadow: 0 10px 30px #000;
+    linear-gradient(135deg, #292218, #17130e);
+  border: 1px solid #776344;
+  padding: 35px;
+  margin-bottom: 25px;
+  box-shadow:
+    0 12px 30px #000,
+    inset 0 0 35px #0005;
   animation: appear .5s ease;
 }
 
+.card::before {
+  content: "CONFIDENTIAL";
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #874a3b;
+  transform: rotate(4deg);
+  border: 1px solid #874a3b;
+  padding: 4px 8px;
+  opacity: .7;
+}
+
 @keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card h2 {
-  color: #c5a77c;
-  font-size: 23px;
-  margin-top: 0;
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  color: #c7a875;
+  margin-top: 5px;
+  border-bottom: 1px solid #57432a;
+  padding-bottom: 15px;
 }
 
 .card p {
-  line-height: 1.9;
+  line-height: 2;
   white-space: pre-line;
   font-size: 14px;
+  color: #d1c09e;
 }
 
+/* Dossiernummer */
+
 .number {
-  color: #9e2924;
+  color: #a13b30;
   font-size: 11px;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
 }
+
+/* Code invoeren */
 
 input {
   width: 100%;
-  padding: 16px;
-  margin: 15px 0;
-  background: #090807;
-  color: #e2d2b2;
-  border: 1px solid #65513a;
-  font-family: inherit;
-  font-size: 17px;
+  padding: 17px;
+  margin: 20px 0 12px;
+
+  background: #0b0907;
+  color: #d6bd91;
+
+  border: 1px solid #78613c;
+  font-family: 'Special Elite', monospace;
+  font-size: 16px;
   text-align: center;
+  letter-spacing: 3px;
   outline: none;
+  transition: .3s;
+}
+
+input::placeholder {
+  color: #76664e;
+  letter-spacing: 2px;
 }
 
 input:focus {
-  border-color: #b52a25;
-  box-shadow: 0 0 12px #a3212144;
+  border-color: #a63a2d;
+  box-shadow: 0 0 15px #8e292955;
 }
+
+/* Knoppen */
 
 button {
   width: 100%;
-  background: #581111;
-  color: #e7d5b8;
-  border: 1px solid #a32a25;
-  padding: 16px;
-  font-family: inherit;
-  font-size: 13px;
-  letter-spacing: 2px;
+  background: linear-gradient(135deg, #581713, #310a09);
+  color: #e1cba5;
+
+  border: 1px solid #a34a37;
+  padding: 17px;
+
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 3px;
   cursor: pointer;
   transition: .3s;
 }
 
 button:hover {
-  background: #8b1717;
-  box-shadow: 0 0 20px #9e202055;
+  background: linear-gradient(135deg, #84241c, #53110d);
+  box-shadow: 0 0 20px #9e202044;
+  letter-spacing: 4px;
 }
 
+/* Meldingen */
+
 .message {
-  margin-top: 15px;
+  margin-top: 18px;
   text-align: center;
   font-size: 13px;
   min-height: 20px;
+  letter-spacing: 1px;
 }
 
-.success { color: #91a56c; }
-.error { color: #d04a40; }
-
-.locked {
-  opacity: .35;
-  filter: grayscale(1);
-  pointer-events: none;
+.success {
+  color: #a3ad76;
 }
+
+.error {
+  color: #c74a3e;
+}
+
+/* Voettekst */
 
 .footer {
   text-align: center;
   font-size: 10px;
-  color: #66594a;
-  letter-spacing: 2px;
-  margin: 35px 0;
+  color: #806c4d;
+  letter-spacing: 3px;
+  line-height: 2;
+  margin: 45px 0 20px;
+  border-top: 1px solid #443422;
+  padding-top: 20px;
 }
 
-.hidden { display: none; }
+.hidden {
+  display: none;
+}
+
+/* Mobiele versie */
+
+@media (max-width: 500px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  .header {
+    padding: 35px 12px;
+  }
+
+  .card {
+    padding: 25px 18px;
+  }
+
+  .card::before {
+    font-size: 7px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+  }
+}
 
 </style>
 </head>
